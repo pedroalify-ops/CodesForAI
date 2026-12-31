@@ -1,0 +1,44 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider="Test"
+DriverVer=10/13/2025,1.0.0.4
+CatalogFile=DriverFudido.cat
+PnpLockdown=1
+
+[DestinationDirs]
+DefaultDestDir = 12 
+
+[SourceDisksNames]
+1 = "DriverFudido Source Disk"
+
+[SourceDisksFiles]
+DriverFudido.sys = 1
+
+[Manufacturer]
+%MfgName% = Standard, NTamd64
+
+[Standard.NTamd64]
+%DeviceDesc% = Driver_Install, ROOT\DriverFudido
+
+[Driver_Install.NT]
+CopyFiles = Driver_CopyFiles
+Services  = Driver_Install.NT.Services
+
+[Driver_CopyFiles]
+DriverFudido.sys
+
+[Driver_Install.NT.Services]
+AddService = DriverFudido, 0x00000002, Driver_Service_Inst
+
+[Driver_Service_Inst]
+DisplayName   = "DriverFudido Kernel Service"
+ServiceType   = 1 
+StartType     = 3 
+ErrorControl  = 1 
+ServiceBinary = %12%\DriverFudido.sys
+
+[Strings]
+MfgName = "Test Manufacturer"
+DeviceDesc = "DriverFudido Virtual Device (Final)"

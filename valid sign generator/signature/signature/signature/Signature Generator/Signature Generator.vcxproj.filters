@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="source\main.cpp" />
+    <ClCompile Include="source\stdafx\stdafx.cpp">
+      <Filter>stdafx</Filter>
+    </ClCompile>
+    <ClCompile Include="source\sign\signtool.cpp">
+      <Filter>sign</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="stdafx">
+      <UniqueIdentifier>{e86633d2-cd32-4f53-999e-92d94739cd39}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="sign">
+      <UniqueIdentifier>{bbf4df42-6d6e-4eec-aac3-e2347b73eaaa}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\stdafx\stdafx.hpp">
+      <Filter>stdafx</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sign\signtool.hpp">
+      <Filter>sign</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>
